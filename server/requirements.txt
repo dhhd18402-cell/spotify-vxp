@@ -1,0 +1,6 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+# Optional: enables 16/24/32 kbps mono MP3 renditions. Without it the
+# backend falls back to ffmpeg, and finally to the original 8 kHz WAV.
+lameenc>=1.0

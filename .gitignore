@@ -1,0 +1,23 @@
+# Cross-build output
+/build/
+*.o
+*.axf
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Local snapshots and runtime server data
+/backups/
+/server/spotify.db
+/server/spotify.db-*
+/server/media/
+
+# Host simulator binary and generated output
+/tools/host_sim/host_sim
+/tools/host_sim/out/*
+!/tools/host_sim/out/*.json
+
+# Misc
+.DS_Store
+*.log

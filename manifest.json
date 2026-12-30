@@ -1,0 +1,14 @@
+{
+    "name": "Spotify",
+    "vendor": "dhiraj",
+    "app_name_multilang": [
+        "Spotify",
+        "Spotify",
+        "Spotify"
+    ],
+    "description": "Unofficial Spotify-inspired MRE music client for the Nokia 3310 2G. v36 adds an official JioSaavn lyrics screen (key 3 from Track or Now Playing) with wrapped lines, approximate current-line highlighting synced to playback progress, auto-scroll, loading/queued/no-lyrics/network error messages, and single-context queueing so a lyric fetch waits until the active audio download finishes. Keeps v35 generic official search recovery (one bounded autocomplete.get retry, relevance-ranked title/album/artist/language matching, official soundtrack and anchor-artist filtering, no Worker fallback after an official answer), v34 official caches, v33 self-contained DES-ECB decryptor and r/t/b/u/k diagnostics, Worker cover rejection, More results pagination, BearSSL TLS 1.2, gzip/inflate, adaptive AAC preload, 12/48/96 kbps rewrite, and downloads.",
+    "version": 36,
+    "required_ram": 2048,
+    "imsi": "001010123456789",
+    "run_in_background": 0
+}
