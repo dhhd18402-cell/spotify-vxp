@@ -132,4 +132,10 @@ const char *json_next_object(const char *p, char *buf, int max);
 void app_redraw(void);
 void app_tick(void);
 
+
+
+/* PocketBot API */
+int api_get_recommendations(const char *seed_track, const char *seed_artist, int limit, api_json_cb cb);
+int api_get_next_song(const char *seed_track_id, const char *seed_artist, api_json_cb cb);
+
 #endif

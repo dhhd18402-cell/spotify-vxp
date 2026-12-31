@@ -2242,6 +2242,75 @@ int api_download_to(const char *url, const char *name, api_audio_cb cb)
     return api_download_common(url, cb);
 }
 
+
+/* URL encoding for PocketBot API */
+static int url_encode_mode(const char *src, char *dst, int max, int space_plus)
+{
+    static const char hex[] = "0123456789ABCDEF";
+    int n = 0;
+
+    while (*src && n < max - 4) {
+        unsigned char c = (unsigned char)*src++;
+        if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+            (c >= '0' && c <= '9') || c == '-' || c == '_' || c == '.') {
+            dst[n++] = (char)c;
+        } else if (c == ' ' && space_plus) {
+            dst[n++] = '+';
+        } else if (c == ' ') {
+            dst[n++] = '%';
+            dst[n++] = '2';
+            dst[n++] = '0';
+        } else {
+            dst[n++] = '%';
+            dst[n++] = hex[c >> 4];
+            dst[n++] = hex[c & 15];
+        }
+    }
+    dst[n] = 0;
+    return n;
+}
+
+static int url_encode(const char *src, char *dst, int max)
+{
+    return url_encode_mode(src, dst, max, 1);
+}
+
+
+
+/* PocketBot API - z87.ai recommendations */
+int api_get_recommendations(const char *seed_track, const char *seed_artist, int limit, api_json_cb cb)
+{
+    char url[256];
+    int n;
+
+    if (!seed_track && !seed_artist)
+        return 0;
+    if (limit <= 0) limit = 5;
+    if (limit > 10) limit = 10;
+
+    n = snprintf(url, sizeof(url), "https://z87.ai/api/music/suggest?limit=%d&mode=similar&pool=popular", limit);
+    if (seed_artist) {
+        char enc[128];
+        url_encode(seed_artist, enc, sizeof(enc));
+        strncat(url, "&artists=", sizeof(url) - n - 1);
+        strncat(url, enc, sizeof(url) - n - strlen(enc) - 1);
+    }
+    if (seed_track) {
+        char enc[128];
+        url_encode(seed_track, enc, sizeof(enc));
+        strncat(url, "&songs=", sizeof(url) - n - 1);
+        strncat(url, enc, sizeof(url) - n - strlen(enc) - 1);
+    }
+    strncat(url, "&mode=similar&pool=popular", sizeof(url) - n - 1);
+
+    return api_get_ex(url, cb, 1);
+}
+
+int api_get_next_song(const char *seed_track_id, const char *seed_artist, api_json_cb cb)
+{
+    return api_get_recommendations(seed_track_id, seed_artist, 5, cb);
+}
+
 /* Decode standard or URL-safe base64 into out.  Returns the byte count, or
  * 0 on overflow/invalid length.  Newlines and other whitespace are skipped. */
 static int des_b64_decode(const char *s, unsigned char *out, int out_max)

@@ -1,5 +1,5 @@
 /* Spotify-inspired native MRE client for Nokia 3310 2G / 240x320.
- * Text-first UI, async HTTP, bounded JSON, buffered playback fallback. */
+ * PocketBot AI on-device: smart recommendations, seamless playback, extreme 2G optimization. */
 #include <string.h>
 
 #include "vmsys.h"
