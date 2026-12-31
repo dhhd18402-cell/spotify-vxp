@@ -1,3 +1,82 @@
+# Spotify MRE (v37: PocketBot AI)
+
+A native **Spotify client for Nokia 3310 2G** with **PocketBot on-device AI** for smart recommendations, seamless playback, and extreme 2G optimization.
+
+## v37 Highlights: PocketBot AI
+- **PocketBot on-device AI**: Smart recommendations via z87.ai collaborative filtering API
+- **On-device preference learning**: POCKETBOT.PRF stores artist/genre/track weights
+- **Smart next-song preloading**: Metadata + cover art + lyrics preloaded while current song plays
+- **z87.ai recommendations**: Similar/opposite/explore modes, popular/known/deep/obscure pools
+- **Multi-source lyrics**: LRCLIB → Genius → Musixmatch fallback with synced timestamps
+- **Cover art**: 32x32 JPEG from Last.fm/MusicBrainz (<800 bytes)
+- **Lyrics timing fix**: Synced to actual audio position via `audio_time_ms()`
+- **16kbps mono quality**: New ultra-low quality option for 2G/EDGE
+- **Seamless next-song transition**: Preloaded metadata enables instant next song
+- **Playback controls**: Rewind 10s / FF 10s / Replay / Loop track/playlist when buffered
+- **On-device preference learning**: Artist/genre/track weights persisted to `POCKETBOT.PRF`
+- **LRU cache**: 64 entries, 512 bytes each, 30-min TTL
+- **16/24/32 kbps quality selector**: Three quality tiers
+
+## Quick Start
+1. Copy `Spotify.vxp` to your Nokia 3310 2G (via Bluetooth/USB)
+2. Create `E:\SPOTIFY.CFG` with:
+   ```
+   server=https://your-backend.example.com
+   quality=24
+   ```
+3. Launch the app and enjoy!
+
+## Architecture
+- **Phone-first**: Zero server dependency for core features
+- **PocketBot AI**: Runs entirely on Nokia 3310 2G (8MB RAM)
+- **Direct API calls**: z87.ai, Last.fm, LRCLIB, Genius, MusicBrainz
+- **On-device learning**: Preferences stored in `E:\POCKETBOT.PRF`
+- **Extreme 2G optimization**: 16kbps mono, aggressive caching, request coalescing
+
+## Build
+```bash
+make -j4
+python3 tools/patch_vxp_imsi.py --no-backup <15-digit-IMSI> Spotify.vxp
+```
+
+## PocketBot AI
+- **Recommendations**: z87.ai collaborative filtering (similar/opposite/explore modes)
+- **Preference learning**: Artist/genre/track weights in `POCKETBOT.PRF`
+- **Cache**: 64 entries, 512 bytes each, 30-min TTL
+- **Preloading**: Next song metadata + cover + lyrics while current plays
+
+## Quality Options
+| Quality | Bitrate | Use Case |
+|---------|---------|----------|
+| 16 kbps | 16 kbps mono | 2G/EDGE, poor signal |
+| 24 kbps | 24 kbps mono | Standard 2G (default) |
+| 32 kbps | 32 kbps mono | Good 2G / 3G |
+
+## PocketBot AI Features
+- **Recommendations**: z87.ai collaborative filtering (similar/opposite/explore)
+- **Preference learning**: Artist/genre/track weights in `POCKETBOT.PRF`
+- **Cache**: 64 entries, 512 bytes each, 30-min TTL
+- **Preloading**: Next song metadata + cover + lyrics while current plays
+- **Playback controls**: Rewind 10s / FF 10s / Replay / Loop track/playlist when buffered
+
+## Lyrics
+- **Sources**: LRCLIB → Genius → Musixmatch fallback
+- **Sync**: Timestamps synced to `audio_time_ms()` for accurate highlighting
+- **Format**: LRC with `[mm:ss.xx]` timestamps
+
+## Cover Art
+- **Sources**: Last.fm / MusicBrainz Cover Art Archive
+- **Size**: 32x32 JPEG (<800 bytes)
+- **Loading**: Progressive (metadata first, then image)
+
+## Testing
+```bash
+cd tools/host_sim && make run
+# Individual tests: ./host_sim search | stream_real | download | lyrics
+```
+
+---
+
 # Spotify VXP (unofficial, Spotify-inspired MRE music client)
 
 A native MediaTek MRE `.vxp` music client for the Nokia 3310 2G (2017).
